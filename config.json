@@ -1,0 +1,322 @@
+{
+  "timezone_offset_hours": 8,
+  "timezone_label": "UTC+8",
+  "proxy": "",
+  "request_timeout_seconds": 15,
+  "max_workers": 10,
+  "default_since_hours": 48,
+  "default_top_per_category": 15,
+  "llm": {
+    "provider": "auto",
+    "gemini_model": "gemini-2.5-flash",
+    "openai_model": "gpt-4o-mini",
+    "openai_base_url": "https://api.openai.com/v1",
+    "max_items_to_summarize": 15
+  },
+  "categories": {
+    "deals": {
+      "label": "🎁 薅羊毛與限免",
+      "description": "免費額度、學生優惠、限免軟體、開發者福利與高 CP 值折扣"
+    },
+    "ai": {
+      "label": "🤖 AI 新工具與模型",
+      "description": "最新大模型發布、AI 創作工具、熱門論文與技術部落格"
+    },
+    "dev": {
+      "label": "🛠️ 開源與開發者資源",
+      "description": "高星開源專案、本地推論框架版本更新與 Show HN 新品"
+    },
+    "robotics": {
+      "label": "🦾 具身智慧與機器人",
+      "description": "arXiv 機器人論文、VLA / LeRobot 更新與硬體前沿動態"
+    }
+  },
+  "scoring": {
+    "base_score": 10,
+    "cross_source_bonus": 15,
+    "recency_bonus_24h": 12,
+    "recency_bonus_48h": 6,
+    "positive_keywords": {
+      "free": 12,
+      "free tier": 18,
+      "free api": 18,
+      "student": 16,
+      "promo": 14,
+      "credit": 14,
+      "credits": 14,
+      "discount": 12,
+      "deal": 10,
+      "coupon": 12,
+      "giveaway": 14,
+      "open-source": 12,
+      "open source": 12,
+      "release": 8,
+      "vla": 20,
+      "embodied": 18,
+      "robotics": 14,
+      "humanoid": 14,
+      "quadruped": 18,
+      "lerobot": 20,
+      "gemini": 14,
+      "claude": 14,
+      "grok": 14,
+      "cursor": 14,
+      "midjourney": 14,
+      "higgsfield": 16,
+      "hugging face": 12,
+      "huggingface": 12,
+      "ollama": 12,
+      "vllm": 12,
+      "llama.cpp": 12,
+      "免費": 16,
+      "限免": 20,
+      "羊毛": 20,
+      "薅羊毛": 22,
+      "學生優惠": 20,
+      "教育優惠": 18,
+      "額度": 16,
+      "白嫖": 18,
+      "開源": 12,
+      "开源": 12,
+      "折扣": 12,
+      "優惠": 14,
+      "优惠": 14,
+      "免費領": 18,
+      "免费领": 18,
+      "試用": 10,
+      "试用": 10
+    },
+    "mute_keywords": [
+      "crypto casino",
+      "gambling",
+      "sportsbook",
+      "viagra",
+      "porn",
+      "nsfw",
+      "mattress deal",
+      "diapers",
+      "laundry detergent",
+      "toilet paper",
+      "dog food",
+      "cat litter"
+    ]
+  },
+  "sources": [
+    {
+      "id": "v2ex-deals",
+      "name": "V2EX 優惠與羊毛",
+      "category": "deals",
+      "type": "v2ex_json",
+      "url": "https://www.v2ex.com/api/topics/show.json?node_name=deals",
+      "enabled": true,
+      "weight": 1.25
+    },
+    {
+      "id": "v2ex-free",
+      "name": "V2EX 限免與贈送",
+      "category": "deals",
+      "type": "v2ex_json",
+      "url": "https://www.v2ex.com/api/topics/show.json?node_name=free",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "github-free-for-dev",
+      "name": "GitHub free-for-dev 更新",
+      "category": "deals",
+      "type": "rss_atom",
+      "url": "https://github.com/ripienaar/free-for-dev/commits/master.atom",
+      "enabled": true,
+      "weight": 1.15
+    },
+    {
+      "id": "hn-free-deals",
+      "name": "Hacker News Free/Deals",
+      "category": "deals",
+      "type": "hn_algolia",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=free&tags=story&hitsPerPage=20",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "dealnews-tech",
+      "name": "DealNews 科技優惠",
+      "category": "deals",
+      "type": "rss_atom",
+      "url": "https://www.dealnews.com/c142/Computers/?rss=1",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "slickdeals-frontpage",
+      "name": "Slickdeals 熱門優惠",
+      "category": "deals",
+      "type": "rss_atom",
+      "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1",
+      "enabled": true,
+      "weight": 0.95
+    },
+    {
+      "id": "hf-daily-papers",
+      "name": "Hugging Face Daily Papers",
+      "category": "ai",
+      "type": "hf_daily_papers",
+      "url": "https://huggingface.co/api/daily_papers?limit=25",
+      "enabled": true,
+      "weight": 1.25
+    },
+    {
+      "id": "hf-blog",
+      "name": "Hugging Face Blog",
+      "category": "ai",
+      "type": "rss_atom",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "simon-willison",
+      "name": "Simon Willison's Weblog",
+      "category": "ai",
+      "type": "rss_atom",
+      "url": "https://simonwillison.net/atom/everything/",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "openai-news",
+      "name": "OpenAI News",
+      "category": "ai",
+      "type": "rss_atom",
+      "url": "https://openai.com/news/rss.xml",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "deepmind-blog",
+      "name": "Google DeepMind Blog",
+      "category": "ai",
+      "type": "rss_atom",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "google-ai-blog",
+      "name": "Google AI Blog",
+      "category": "ai",
+      "type": "rss_atom",
+      "url": "https://blog.google/technology/ai/rss/",
+      "enabled": true,
+      "weight": 1.15
+    },
+    {
+      "id": "hn-llm",
+      "name": "Hacker News LLM 熱門",
+      "category": "ai",
+      "type": "hn_algolia",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=LLM&tags=story&hitsPerPage=25",
+      "enabled": true,
+      "weight": 1.05
+    },
+    {
+      "id": "product-hunt",
+      "name": "Product Hunt 新品",
+      "category": "ai",
+      "type": "rss_atom",
+      "url": "https://www.producthunt.com/feed",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "hn-show",
+      "name": "Show HN 開發者新品",
+      "category": "dev",
+      "type": "hn_algolia",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&hitsPerPage=25",
+      "enabled": true,
+      "weight": 1.15
+    },
+    {
+      "id": "lobsters-ai",
+      "name": "Lobsters AI/ML",
+      "category": "dev",
+      "type": "rss_atom",
+      "url": "https://lobste.rs/t/ai.rss",
+      "enabled": true,
+      "weight": 1.15
+    },
+    {
+      "id": "ollama-releases",
+      "name": "Ollama 版本發布",
+      "category": "dev",
+      "type": "rss_atom",
+      "url": "https://github.com/ollama/ollama/releases.atom",
+      "enabled": true,
+      "weight": 1.15
+    },
+    {
+      "id": "llamacpp-releases",
+      "name": "llama.cpp 版本發布",
+      "category": "dev",
+      "type": "rss_atom",
+      "url": "https://github.com/ggml-org/llama.cpp/releases.atom",
+      "enabled": true,
+      "weight": 1.1
+    },
+    {
+      "id": "vllm-releases",
+      "name": "vLLM 版本發布",
+      "category": "dev",
+      "type": "rss_atom",
+      "url": "https://github.com/vllm-project/vllm/releases.atom",
+      "enabled": true,
+      "weight": 1.1
+    },
+    {
+      "id": "github-changelog",
+      "name": "GitHub Changelog",
+      "category": "dev",
+      "type": "rss_atom",
+      "url": "https://github.blog/changelog/feed/",
+      "enabled": true,
+      "weight": 1.05
+    },
+    {
+      "id": "arxiv-cs-ro",
+      "name": "arXiv cs.RO 機器人論文",
+      "category": "robotics",
+      "type": "rss_atom",
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cs.RO&sortBy=submittedDate&sortOrder=descending&max_results=20",
+      "enabled": true,
+      "weight": 1.2
+    },
+    {
+      "id": "lerobot-releases",
+      "name": "Hugging Face LeRobot Releases",
+      "category": "robotics",
+      "type": "rss_atom",
+      "url": "https://github.com/huggingface/lerobot/releases.atom",
+      "enabled": true,
+      "weight": 1.3
+    },
+    {
+      "id": "ieee-robotics",
+      "name": "IEEE Spectrum Robotics",
+      "category": "robotics",
+      "type": "rss_atom",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "enabled": true,
+      "weight": 1.15
+    },
+    {
+      "id": "hn-robotics",
+      "name": "Hacker News 機器人討論",
+      "category": "robotics",
+      "type": "hn_algolia",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=robotics&tags=story&hitsPerPage=20",
+      "enabled": true,
+      "weight": 1.1
+    }
+  ]
+}

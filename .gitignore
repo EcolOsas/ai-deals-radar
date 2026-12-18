@@ -1,0 +1,27 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Runtime state & generated daily digests
+data/*.db
+data/*.db-journal
+data/*.db-wal
+output/*.html
+output/*.md
+
+# Secrets & local env
+.env
+.env.*
+
+# Archives & OS noise
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
